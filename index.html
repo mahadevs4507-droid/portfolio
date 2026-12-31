@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shinde Madhav - Portfolio</title>
+<meta name="claude:search" content="A simple one-page student portfolio with About, Education, Skills, Projects and Contact sections. Visitors read about the student. Clean, minimal resume-style website.">
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#1c2330;--muted:#5b6475;--accent:#2457d6;--line:#e3e6ec}
+@media (prefers-color-scheme:dark){:root{--bg:#11141a;--card:#1a1f28;--text:#e8ebf1;--muted:#a3adbf;--accent:#7ea2ff;--line:#2b3240}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 20px 48px}
+h1{margin:0;font-size:2.2rem;line-height:1.2}
+h2{font-size:1.2rem;margin:36px 0 12px;color:var(--accent)}
+a{color:var(--accent)}
+nav{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.card h3{margin:0 0 4px;font-size:1rem}
+.card p{margin:0;color:var(--muted)}
+.skill{margin-bottom:14px}
+.skill>div:first-child{display:flex;justify-content:space-between}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+label{display:block;margin-bottom:12px}
+input,textarea{display:block;width:100%;margin-top:4px;padding:10px;font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:8px}
+button{font:inherit;padding:10px 24px;border:0;border-radius:8px;background:var(--accent);color:var(--bg);cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+
+<header>
+  <h1>Shinde Madhav</h1>
+  <p>B.Tech Computer Science and Engineering student, 3rd year</p>
+</header>
+
+<section id="about">
+  <h2>About Me</h2>
+  <p>I come from a Science background and am now studying Computer Science and Engineering. I enjoy learning how software works and building small projects. I am looking for an internship.</p>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <div class="card"><h3>B.Tech, Computer Science and Engineering</h3><p>Atria Institute of Technology · 2024 – 2028 (3rd year)</p></div>
+  <div class="card"><h3>Higher Secondary, Science (Class 11–12)</h3><p>Aishwarya Vidya Niketan · Passed 2023</p></div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skill"><div><span>Java</span><span>Advanced</span></div><div class="bar" aria-hidden="true"><i style="width:90%"></i></div></div>
+  <div class="skill"><div><span>Python</span><span>Intermediate</span></div><div class="bar" aria-hidden="true"><i style="width:65%"></i></div></div>
+  <div class="skill"><div><span>HTML</span><span>Intermediate</span></div><div class="bar" aria-hidden="true"><i style="width:65%"></i></div></div>
+  <div class="skill"><div><span>C</span><span>Basic</span></div><div class="bar" aria-hidden="true"><i style="width:40%"></i></div></div>
+  <div class="skill"><div><span>C++</span><span>Basic</span></div><div class="bar" aria-hidden="true"><i style="width:40%"></i></div></div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="card"><h3>Student Management System (sample)</h3><p>A Java program to add, search, update and delete student records.</p></div>
+  <div class="card"><h3>Simple Calculator (sample)</h3><p>A Python program that performs basic arithmetic and handles invalid input.</p></div>
+  <div class="card"><h3>Library Management System (sample)</h3><p>A Java program to issue and return books and track due dates.</p></div>
+  <div class="card"><h3>To-Do List Web Page (sample)</h3><p>An HTML page with a little JavaScript to add and remove daily tasks.</p></div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <!-- Replace YOUR_EMAIL with the portfolio owner's email address -->
+  <form id="cf" action="https://formsubmit.co/YOUR_EMAIL" method="POST">
+    <label>Name<input id="n" name="name" required></label>
+    <label>Email<input id="e" type="email" name="email" required></label>
+    <label>Phone number<input id="t" type="tel" name="tel"></label>
+    <label>Message<textarea id="m" name="message" rows="4" required></textarea></label>
+    <button type="submit">Submit</button>
+    <p id="note" role="status"></p>
+  </form>
+</section>
+</main>
+<script>
+document.getElementById('cf').addEventListener('submit',function(e){
+  if(this.action.includes('YOUR_EMAIL')){e.preventDefault();document.getElementById('note').textContent='Demo only: message not sent. An email address has not been set up yet.';}
+});
+</script>
+</body>
+</html>
